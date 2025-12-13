@@ -1,24 +1,16 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { Stack } from "expo-router";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Stack>
+      <Stack.Screen name="scan" options={{ title: "Escanear Mesa" }} />
+      <Stack.Screen name="menu" options={{ title: "Menu" }} />
+      <Stack.Screen name="kitchen" options={{ title: "cocina" }} />
+      <Stack.Screen
+        name="waiter/scan"
+        options={{ title: "Mozo - Escanear mesa" }}
+      />
+      <Stack.Screen name="waiter/table" options={{ title: "Mesa" }} />
+    </Stack>
   );
 }
