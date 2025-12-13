@@ -1,21 +1,47 @@
+import { CameraView, useCameraPermissions } from "expo-camera";
 import { useRouter } from "expo-router";
-import { Button, StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
 
 export default function ScanScreen() {
   const router = useRouter();
 
-  const handleFakeScan = () => {
-    router.push("/menu?tableId=3");
+  const [permission, requestPermission] = useCameraPermissions();
+  const [scanned, setScanned] = useState(false);
+
+  if (!permission) {
+    return <View />;
+  }
+
+  if (!permission.granted) {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.text}>
+          Necesitamos permisos para usar la camara
+        </Text>
+        <Text style={styles.link} onPress={requestPermission}>
+          Dar permiso
+        </Text>
+      </View>
+    );
+  }
+  const hanndleBarcodeScanned = ({ data }: { data: string }) => {
+    if (scanned) return;
+
+    setScanned(true);
+    router.push(`/menu?tableId=${data}`);
   };
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Escanear Mesa</Text>
-      <Text>Aqui ira el escanear QR</Text>
-      <Button
-        title="simular escaneo (mesa 3)"
-        onPress={handleFakeScan}
-      ></Button>
+      <CameraView
+        style={styles.camera}
+        barcodeScannerSettings={{
+          barcodeTypes: ["qr"],
+        }}
+        onBarcodeScanned={hanndleBarcodeScanned}
+      />
     </View>
   );
 }
@@ -23,12 +49,23 @@ export default function ScanScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
   },
   title: {
-    fontSize: 22,
+    textAlign: "center",
+    fontSize: 18,
+    marginVertical: 18,
     fontWeight: "bold",
-    marginBottom: 10,
+  },
+  camera: {
+    flex: 1,
+  },
+  text: {
+    textAlign: "center",
+    marginTop: 20,
+  },
+  link: {
+    textAlign: "center",
+    marginTop: 10,
+    color: "blue",
   },
 });
