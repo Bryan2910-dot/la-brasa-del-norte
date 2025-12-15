@@ -1,0 +1,22 @@
+[
+  {
+    "id": "order_101",
+    "tableId": 3,
+    "items": [
+      { "id": "pollo-cuarto", "qty": 2 },
+      { "id": "chicha-morada", "qty": 2 }
+    ],
+    "status": "pending",
+    "timestamp": 1700000000
+  },
+  {
+    "id": "order_102",
+    "tableId": 4,
+    "items": [
+      { "id": "pollo-entero", "qty": 1 },
+      { "id": "chaufa", "qty": 1 }
+    ],
+    "status": "preparing",
+    "timestamp": 1700005000
+  }
+]

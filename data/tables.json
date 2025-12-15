@@ -1,0 +1,7 @@
+[
+  { "id": 1, "status": "available" },
+  { "id": 2, "status": "available" },
+  { "id": 3, "status": "occupied" },
+  { "id": 4, "status": "awaiting_cleaning" },
+  { "id": 5, "status": "available" }
+]
