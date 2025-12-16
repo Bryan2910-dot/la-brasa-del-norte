@@ -8,6 +8,10 @@ export default function waiterScanScreen() {
   const [permission, requestPermission] = useCameraPermissions();
   const [scaneed, setScanned] = useState(false);
 
+  if (!permission) {
+    return <View />;
+  }
+
   if (!permission?.granted) {
     return (
       <View style={styles.center}>
@@ -22,17 +26,20 @@ export default function waiterScanScreen() {
   const onScan = ({ data }: { data: string }) => {
     if (scaneed) return;
     setScanned(true);
-    router.push(`/waiter/table?tableId=${data}`);
+    router.push(`/waiter/table?tableId=3`);
   };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Escanear mesa (mozo)</Text>
       <CameraView
         style={styles.camera}
         barcodeScannerSettings={{ barcodeTypes: ["qr"] }}
         onBarcodeScanned={onScan}
       />
+      <View style={styles.header}>
+        <Text style={styles.headerText}>LA BRASA DEL NORTE</Text>
+        <Text style={styles.subHeader}>Escanear mesa(mozo)</Text>
+      </View>
     </View>
   );
 }
@@ -44,10 +51,24 @@ const styles = StyleSheet.create({
   camera: {
     flex: 1,
   },
-  title: {
-    textAlign: "center",
-    marginVertical: 10,
+  header: {
+    position: "absolute",
+    top: 0,
+    width: "100%",
+    paddingTop: 50,
+    paddingBottom: 12,
+    backgroundColor: "rgba(31, 122, 99, 0.95)",
+    alignItems: "center",
+  },
+  headerText: {
+    color: "white",
+    fontSize: 18,
     fontWeight: "bold",
+  },
+  subHeader: {
+    color: "white",
+    fontSize: 14,
+    marginTop: 4,
   },
   center: {
     flex: 1,

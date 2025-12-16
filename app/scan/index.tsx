@@ -34,7 +34,6 @@ export default function ScanScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Escanear Mesa</Text>
       <CameraView
         style={styles.camera}
         barcodeScannerSettings={{
@@ -42,11 +41,28 @@ export default function ScanScreen() {
         }}
         onBarcodeScanned={hanndleBarcodeScanned}
       />
+      <View style={styles.header}>
+        <Text style={styles.headerText}>LA BRASA DEL NORTE</Text>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  header: {
+    position: "absolute",
+    top: 0,
+    width: "100%",
+    paddingTop: 50,
+    paddingBottom: 16,
+    backgroundColor: "rgba(31, 122, 99, 0.95)",
+    alignItems: "center",
+  },
+  headerText: {
+    color: "white",
+    fontSize: 18,
+    fontWeight: "bold",
+  },
   container: {
     flex: 1,
   },

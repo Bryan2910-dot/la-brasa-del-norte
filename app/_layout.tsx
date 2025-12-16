@@ -2,7 +2,7 @@ import { Stack } from "expo-router";
 
 export default function RootLayout() {
   return (
-    <Stack>
+    <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="scan" options={{ title: "Escanear Mesa" }} />
       <Stack.Screen name="menu" options={{ title: "Menu" }} />
       <Stack.Screen name="kitchen" options={{ title: "cocina" }} />
